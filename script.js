@@ -14,8 +14,8 @@ app.get('/', (req, res) => {
   res.send('Hello world')
 })
 
-app.get('/about', (req, res) => {
-  res.send('about page')
+app.get('/about', (req, res,next) => {
+ return next(new Error('Something went wrong haha'))
 })
 
 app.use((err, req, res, next) => {
